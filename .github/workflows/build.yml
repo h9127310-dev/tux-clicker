@@ -19,8 +19,9 @@ jobs:
       - run: cargo test --locked
       - name: Build AppImage
         run: |
-          pipx install ziglang
-          pipx inject --include-apps ziglang cargo-zigbuild
+          python3 -m venv "$RUNNER_TEMP/venv"
+          . "$RUNNER_TEMP/venv/bin/activate"
+          pip install ziglang==0.17.1 cargo-zigbuild==0.25.1
           curl -sSLf -o "$RUNNER_TEMP/appimagetool" https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
           chmod +x "$RUNNER_TEMP/appimagetool"
           APPIMAGETOOL="$RUNNER_TEMP/appimagetool" packaging/build-appimage.sh
