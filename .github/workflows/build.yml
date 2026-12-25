@@ -40,6 +40,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: TuxClicker-x86_64.AppImage
-      - run: gh release create "$GITHUB_REF_NAME" TuxClicker-x86_64.AppImage --repo "$GITHUB_REPOSITORY" --generate-notes
+      # Attaches to a release you wrote on GitHub, or creates one if the tag was pushed by itself.
+      - run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" TuxClicker-x86_64.AppImage --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" TuxClicker-x86_64.AppImage --repo "$GITHUB_REPOSITORY" --generate-notes
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
