@@ -1,0 +1,19 @@
+[package]
+name = "tux-clicker"
+version = "0.1.0"
+edition = "2024"
+description = "Small, customizable auto clicker for Linux (Wayland and X11)"
+license = "MIT"
+rust-version = "1.88"
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "wayland", "x11", "default_fonts", "clipboard"] }
+evdev = "0.13.2"
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Tux Clicker
+Comment=Auto clicker for Linux
+Exec=tux-clicker
+Icon=tux-clicker
+Categories=Utility;
+Terminal=false
